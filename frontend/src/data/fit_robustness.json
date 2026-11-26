@@ -1,5 +1,16 @@
 {
  "seed": 777,
+ "provenance": {
+  "robustness_source": {
+   "group": "robustness",
+   "combined_sha256": "7af772f5d04553a3f23ca02746cb8a1682479104b9072b9b404ff4cb37550d12",
+   "files": {
+    "fit_robustness.py": "0905199c43d576c048270edac81eab3fdbb653fd9316ccbf606a0b1ae127e27b",
+    "objective.py": "92cd4cfdae7f82c92a87807965a897b9d3885f2ef05dc0146061435d3a50f9f1",
+    "signal_model.py": "f07f9db668ff9a4a14e82d99b84f834ea08f0de321b98c62d8d47623ca3a9907"
+   }
+  }
+ },
  "A_outcomes_over_box": {
   "2d": {
    "n": 2000,

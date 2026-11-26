@@ -1,5 +1,5 @@
 {
-  "_note": "Every entry was checked against the publisher/DOI landing page or an index listing the same DOI (Nov 2026). 'relevance' states only what the source is cited FOR; it does not claim the source supports any assumption of the synthetic model in this repository.",
+  "_note": "Each entry was re-checked on 26 Nov 2026 against the publisher page or a bibliographic index listing the same DOI (title, authors, year, venue, DOI). 'verified_against' says where. 'relevance' states only what the source is cited FOR; none of these sources validates the synthetic model or objective used in this repository.",
   "background": [
     {
       "key": "sedlacek2012",
@@ -10,7 +10,8 @@
       "doi": "10.1038/nphys2423",
       "url": "https://doi.org/10.1038/nphys2423",
       "topic": "Rydberg-atom RF sensing",
-      "relevance": "Demonstrates measurement of microwave electric fields with Rydberg atoms in a room-temperature vapour cell, read out through a resonance prepared within an electromagnetically induced transparency (EIT) window. Cited as context for why the shape and quality of a spectroscopic resonance matter in such sensors."
+      "relevance": "Demonstrates measurement of microwave electric fields with Rydberg atoms in a room-temperature vapour cell, read out through a resonance prepared within an electromagnetically induced transparency (EIT) window. Cited as context for why the shape and quality of a spectroscopic resonance matter in such sensors.",
+      "verified_against": "nature.com article page (title, authors, Nat. Phys. 8, 819–824, published 16 Sep 2012); arXiv:1205.4461 abstract for the EIT bright-resonance readout"
     },
     {
       "key": "fleischhauer2005",
@@ -21,7 +22,8 @@
       "doi": "10.1103/RevModPhys.77.633",
       "url": "https://doi.org/10.1103/RevModPhys.77.633",
       "topic": "Electromagnetically induced transparency",
-      "relevance": "Standard review of the theory of EIT (atomic dynamics and optical response under continuous-wave driving). Cited as the reference for what EIT is. The synthetic model in this repository does NOT implement this theory."
+      "relevance": "Standard review of the theory of EIT (atomic dynamics and optical response under continuous-wave driving). Cited as the reference for what EIT is. The synthetic model in this repository does NOT implement this theory.",
+      "verified_against": "DOI landing page abstract (APS) and Scilit index: Rev. Mod. Phys. 77(2), 633–673, 12 Jul 2005"
     },
     {
       "key": "fan2015",
@@ -32,7 +34,8 @@
       "doi": "10.1088/0953-4075/48/20/202001",
       "url": "https://doi.org/10.1088/0953-4075/48/20/202001",
       "topic": "Factors affecting signal quality",
-      "relevance": "Review of Rydberg-atom RF electrometry with Cs or Rb vapour cells. The RF field is read out as a splitting and/or amplitude change of EIT transmission peaks, and limitations on sensitivity are discussed. Cited to motivate why peak amplitude, width and noise jointly matter. Our objective J is a generic proxy, not the sensitivity measure used in that work."
+      "relevance": "Review of Rydberg-atom RF electrometry with Cs or Rb vapour cells. The RF field is read out as a splitting and/or amplitude change of EIT transmission peaks, and limitations on sensitivity are discussed. Cited to motivate why peak amplitude, width and noise jointly matter. Our objective J is a generic proxy, not the sensitivity measure used in that work.",
+      "verified_against": "DOI landing page (IOP) and Stevens research portal: J. Phys. B 48(20), 202001, 2015; abstract and introduction"
     },
     {
       "key": "wigley2016",
@@ -43,7 +46,8 @@
       "doi": "10.1038/srep25890",
       "url": "https://doi.org/10.1038/srep25890",
       "topic": "Bayesian / GP optimisation of noisy experiments",
-      "relevance": "Applies Gaussian-process-based online optimisation to a real atomic-physics experiment (Bose-Einstein condensate production) and reports reaching good settings in fewer iterations than a previously used online optimiser. Cited as precedent for GP-driven optimisation of noisy physical experiments."
+      "relevance": "Applies Gaussian-process-based online optimisation to a real atomic-physics experiment (Bose-Einstein condensate production) and reports reaching good settings in fewer iterations than a previously used online optimiser. Cited as precedent for GP-driven optimisation of noisy physical experiments.",
+      "verified_against": "nature.com article page: Sci. Rep. 6, 25890, published 16 May 2016; abstract"
     }
   ],
   "methods": [
@@ -56,7 +60,8 @@
       "doi": "10.1023/A:1008306431147",
       "url": "https://doi.org/10.1023/A:1008306431147",
       "topic": "Expected Improvement",
-      "relevance": "Origin of the EGO algorithm: a response surface (kriging/GP) plus the Expected Improvement criterion, used here in its standard closed form."
+      "relevance": "Presents the EGO algorithm: fit a kriging (Gaussian-process) response surface and choose the next point by maximising the Expected Improvement. Cited as the standard reference for EI and its closed form; the EI idea itself has earlier roots in Bayesian global optimisation.",
+      "verified_against": "author-hosted PDF (UBC), dblp and Scilit: J. Glob. Optim. 13(4), 455–492, 1998"
     },
     {
       "key": "rasmussen2006",
@@ -67,7 +72,8 @@
       "doi": "10.7551/mitpress/3206.001.0001",
       "url": "https://gaussianprocess.org/gpml/",
       "topic": "Gaussian processes",
-      "relevance": "Reference for GP regression, the Matérn kernel family and hyperparameter fitting by marginal likelihood."
+      "relevance": "Reference for GP regression, the Matérn kernel family and hyperparameter fitting by marginal likelihood.",
+      "verified_against": "gaussianprocess.org/gpml, DOAB and library catalogue listing the DOI"
     },
     {
       "key": "bergstra2012",
@@ -78,7 +84,8 @@
       "doi": null,
       "url": "https://jmlr.org/papers/v13/bergstra12a.html",
       "topic": "Random vs grid search",
-      "relevance": "Argues random trials are more efficient than grid trials when few parameters matter. JMLR does not issue DOIs; the URL is the publisher page."
+      "relevance": "Shows empirically and theoretically that randomly chosen trials are more efficient than grid trials for hyper-parameter optimisation, and proposes random search as a baseline for adaptive methods. JMLR does not issue DOIs; the URL is the official paper page.",
+      "verified_against": "jmlr.org paper page and PDF: JMLR 13, 281–305, 2012"
     },
     {
       "key": "mckay1979",
@@ -89,7 +96,8 @@
       "doi": "10.1080/00401706.1979.10489755",
       "url": "https://doi.org/10.1080/00401706.1979.10489755",
       "topic": "Latin hypercube sampling",
-      "relevance": "Introduces Latin hypercube sampling, used here as a space-filling non-adaptive baseline."
+      "relevance": "Compares simple random, stratified and Latin hypercube sampling of computer-code inputs; the standard reference for Latin hypercube sampling, used here as a space-filling non-adaptive baseline.",
+      "verified_against": "Scilit index with DOI and the JSTOR-scanned article: Technometrics 21(2), 239–245, May 1979"
     }
   ]
 }
