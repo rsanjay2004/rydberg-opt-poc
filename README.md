@@ -10,7 +10,9 @@ for maximising a signal-quality proxy of a noisy synthetic resonance-like signal
 > simulation of a Rydberg-atom RF sensor or of electromagnetically induced transparency (EIT). None of its
 > constants are calibrated to any instrument, and no result here is a statement about real sensor performance.
 
-Author: Sanjay (Year 2 Computer Engineering, NUS). Developed with AI assistance; see [Disclosure](#disclosure-of-ai-assisted-development).
+Author: Rajkumar Sanjay (Computer Engineering, National University of Singapore). Developed with AI assistance; see [Disclosure](#disclosure-of-ai-assisted-development).
+
+Website source: [`frontend/`](frontend). Results tables: [`results/RESULTS.md`](results/RESULTS.md).
 
 ---
 
@@ -21,7 +23,7 @@ the answers change with (a) three times more measurement noise and (b) a 4-contr
 noise make a method pick a point that only *looked* good (the winner's curse)? What does BO's adaptivity cost
 in computation?
 
-Background reading (verified DOIs in [`references.json`](references.json)): Rydberg-atom microwave electrometry
+Background reading (each entry in [`references.json`](references.json) records the title, authors, venue, DOI and what it was checked against): Rydberg-atom microwave electrometry
 via EIT (Sedlacek et al., *Nat. Phys.* 2012, doi:10.1038/nphys2423); the EIT review by Fleischhauer, Imamoglu &
 Marangos (*Rev. Mod. Phys.* 2005, doi:10.1103/RevModPhys.77.633); the review of atom-based RF sensing by Fan
 et al. (*J. Phys. B* 2015, doi:10.1088/0953-4075/48/20/202001); and GP-based online optimisation of a
@@ -98,8 +100,8 @@ proxy, not a validated sensor-sensitivity measure.**
   equal-resolution 4D grid fits 49 except 2⁴ = 16, which is also reported. Each grid's **ceiling** (its best
   lattice point) is reported, so grid results are not misread.
 
-See [`docs/CODEBASE_WALKTHROUGH.md`](docs/CODEBASE_WALKTHROUGH.md) for a guided tour, and
-[`INTERVIEW_PREPARATION.md`](INTERVIEW_PREPARATION.md) for the mathematics and likely questions.
+See [`docs/CODEBASE_WALKTHROUGH.md`](docs/CODEBASE_WALKTHROUGH.md) for a guided tour of the code and
+[`docs/PROVENANCE.md`](docs/PROVENANCE.md) for how results are tied to source code.
 
 ## 4. Dependencies
 
@@ -112,14 +114,15 @@ APIs, external AI APIs, authentication or databases.
 ```bash
 python3.13 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-pytest                                     # 41 Python tests
+pytest                                     # Python unit and validation tests
 python -m experiments.run_experiments      # ~11 min on 2 cores -> results/raw_runs.json
 python -m experiments.analysis             # -> results/summary.json
 python -m experiments.fit_robustness       # -> results/fit_robustness.json
 python -m experiments.make_figures         # -> results/figures/*.png
 python -m experiments.report               # -> results/RESULTS.md
 python -m experiments.export_frontend      # copy results into frontend/
-cd frontend && npm ci && npm test && npm run build    # 38 TS tests, static site in frontend/out
+python -m experiments.verify_provenance    # results <-> source code <-> website data
+cd frontend && npm ci && npm run lint && npm test && npm run build   # static site in frontend/out
 ```
 
 Quick smoke run: `python -m experiments.run_experiments --trials 2 --out /tmp/smoke`.
@@ -131,13 +134,18 @@ Quick smoke run: `python -m experiments.run_experiments --trials 2 --out /tmp/sm
   (scenario, trial, method index).
 - New methods are *appended* to `config.py`, so existing seeds never change. Adding the reference and
   space-filling baselines reproduced every earlier run bit-for-bit.
-- `results/summary.json` records the library versions and a SHA-256 hash of the experiment source.
+- `results/raw_runs.json` records the library versions, seeds, configuration and a per-file SHA-256 manifest of
+  the result-generating source (captured before the run and verified unchanged at the end).
+  `results/summary.json` records the analysis-code manifest and the SHA-256 of the raw file it was computed
+  from. `python -m experiments.verify_provenance` checks the whole chain (see `docs/PROVENANCE.md`).
 - On a different CPU/BLAS or library version, the last digits of GP fits can differ and change BO's proposals.
   Summary statistics should agree closely but not exactly.
 
-**Deploying the website (Vercel).** Import the repository, set the project root to `frontend/`, and keep the
-default Next.js settings. The site is a fully static export (`output: "export"`). Set the
-`NEXT_PUBLIC_REPO_URL` environment variable to replace the placeholder repository link.
+**Deploying the website (Vercel).** Import the repository and set the project's Root Directory to `frontend`.
+`frontend/vercel.json` sets the framework (Next.js), install command (`npm ci`) and build command
+(`npm run build`); `frontend/package.json` pins Node 22.x. The site is a fully static export with precomputed
+results (no backend, database or API keys). Optionally set
+`NEXT_PUBLIC_REPO_URL=https://github.com/rsanjay2004/rydberg-opt-poc`.
 
 ## 6. Findings (all numbers from `results/RESULTS.md`)
 
@@ -147,7 +155,7 @@ Final quality = noise-free J of the selected point / J*, median over 30 trials (
 |---|---|---|---|---|
 | 2D main | 0.956 [0.941, 0.969] | 0.956 [0.926, 0.987] | 0.962 [0.938, 0.985] | 0.977 [0.965, 0.989] (n₀=5) |
 | 2D, 3× noise | 0.938 [0.921, 0.952] | 0.878 [0.789, 0.947] | 0.905 [0.807, 0.955] | 0.959 [0.906, 0.977] (n₀=5) |
-| 4D | 0.809 [0.786, 0.809] (ceiling 0.809) | 0.879 [0.855, 0.928] | 0.915 [0.864, 0.955] | 0.971 [0.961, 0.980] (n₀=10) |
+| 4D (different, harder landscape) | 0.809 [0.786, 0.809] (ceiling 0.809) | 0.879 [0.855, 0.928] | 0.915 [0.864, 0.955] | 0.971 [0.961, 0.980] (n₀=10) |
 
 - **2D:** BO beats grid and random search after the Holm correction (p = 0.005, 0.033), but **not** the Latin
   hypercube (Holm p = 0.368). About 15% of the 2D box is within 10% of the optimum, so even coverage is
@@ -159,13 +167,14 @@ Final quality = noise-free J of the selected point / J*, median over 30 trials (
   +63%), so lucky readings at mediocre points win the argmax.
 - **High noise:** after correction only BO vs random search is significant (Holm p = 0.002). BO vs LHS: raw
   p = 0.011, Holm 0.057.
-- **4D:** BO beats LHS in 22/30 paired trials (Holm p < 0.001). The grid's result equals its lattice ceiling
-  (0.809). **Caveat:** 4D changes both the dimension and the landscape (near-optimal volume 0.43% vs 7.0% at
-  0.95 J*), so the gap is not attributable to dimensionality alone.
+- **4D:** a different and more challenging landscape, not a controlled test of dimensionality (two extra
+  controls with their own trade-offs; near-optimal volume 0.43% vs 7.0% of the box at 0.95 J*). BO beats
+  LHS in 22/30 paired trials (Holm p < 0.001). The grid's result equals its lattice ceiling (0.809).
 - **5 vs 10 initial points:** no significant difference in any scenario (p = 0.584, 0.871, 0.135).
   Inconclusive.
-- **Runtime:** BO adds ~93 ms (2D) to ~175 ms (4D) per evaluation against ~3.5 ms per synthetic measurement.
-  That overhead would be about 15% of total time at 1 s per real measurement and 0.3% at 60 s.
+- **Runtime** (timings vary by a few to ~20% between runs): BO adds ~98 ms (2D) to ~184 ms (4D) per evaluation
+  against ~3.7 ms per synthetic measurement. That overhead would be about 16% of total time at 1 s per real
+  measurement and 0.3% at 60 s.
 
 ## 7. Limitations (details in the website, Section 7)
 
@@ -183,8 +192,6 @@ Final quality = noise-free J of the selected point / J*, median over 30 trials (
 
 ## Disclosure of AI-assisted development
 
-The code, documentation and website were developed with the assistance of an AI model (Claude, by
-Anthropic), working under my direction. I set the research question, requirements and constraints, reviewed
-the design decisions and assumptions at each stage, requested revisions (space-filling baselines, grid
-ceilings, runtime analysis, robustness checks), ran the tests and reproduced the results independently. All
-reported numbers are produced by the code in this repository. Responsibility for the content is mine.
+This project was initiated and directed by Rajkumar Sanjay. Claude (Anthropic) assisted substantially with the
+implementation, documentation and visualisation. ChatGPT (OpenAI) assisted with methodology suggestions,
+technical review and release preparation. All reported numbers are produced by the code in this repository.

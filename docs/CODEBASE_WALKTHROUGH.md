@@ -16,8 +16,10 @@ rydberg-opt-poc/
 │   ├── fit_robustness.py   checks of the fitting procedure → results/fit_robustness.json
 │   ├── make_figures.py     matplotlib figures → results/figures/
 │   ├── report.py           Markdown tables → results/RESULTS.md
+│   ├── provenance.py       source groups and SHA-256 manifests
+│   ├── verify_provenance.py  checks results ↔ source ↔ website data
 │   └── export_frontend.py  copies results into frontend/src/data and frontend/public/data
-├── tests/                  pytest: signal model, objective, budget enforcement
+├── tests/                  pytest: model, objective, budget, numerical/statistical validation, provenance
 ├── results/                generated outputs (committed, so the site and README are reproducible)
 ├── references.json         verified references (used by the README and the site)
 ├── frontend/               Next.js static site
@@ -26,9 +28,9 @@ rydberg-opt-poc/
 │       ├── lib/data.ts             typed access to the results JSON
 │       ├── components/             explorer, landscape, charts, UI primitives
 │       ├── sections/               the 8 numbered sections of the page
-│       └── site.config.ts          title, author, repository-URL placeholder
-├── README.md
-└── INTERVIEW_PREPARATION.md
+│       └── site.config.ts          title, author, repository URL
+├── docs/PROVENANCE.md      how results are tied to source code
+└── README.md
 ```
 
 ## Step 1: set up and run the tests (10 min)
@@ -113,7 +115,7 @@ for h in info["hyperparameter_trace"]: print(h)
 ## Step 8: the robustness study (`fit_robustness.py`)
 
 Five independent checks (A–E, described in the module docstring). Each writes plain numbers to JSON.
-INTERVIEW_PREPARATION Part C5 explains how to interpret them.
+Section 5.9 of the website summarises them.
 
 ## Step 9: the website (`frontend/`)
 
@@ -124,7 +126,9 @@ INTERVIEW_PREPARATION Part C5 explains how to interpret them.
   values, so **after a rerun, reread Section 6 (Discussion)**: if a conclusion changes direction, the wording
   must change too.
 - `components/LandscapeExplorer.tsx` fetches `public/data/trajectories_2d.json` lazily (~440 kB).
-- `site.config.ts`: set `NEXT_PUBLIC_REPO_URL` to replace the placeholder link.
+- `site.config.ts`: author and repository URL (`NEXT_PUBLIC_REPO_URL` overrides it).
+- `src/lib/claims.test.ts` checks every qualitative statement in the Discussion against the results; if a rerun
+  changes a conclusion, this test fails until the wording is revised.
 
 ## Common modifications
 
@@ -138,6 +142,6 @@ INTERVIEW_PREPARATION Part C5 explains how to interpret them.
 | Change the detection threshold | `objective.Z_DETECT` | rerun experiments and `fit_robustness` |
 
 After any change, run the whole pipeline: run → analysis → fit_robustness → make_figures → report →
-export_frontend → `npm test && npm run build`. Then reread the README findings and the website discussion
+export_frontend → verify_provenance → `npm test && npm run build`. Then reread the README findings and the website discussion
 against the new `results/RESULTS.md`. Those two texts are written by hand around the numbers and must be
 updated if a conclusion changes.
