@@ -1,0 +1,95 @@
+{
+  "_note": "Every entry was checked against the publisher/DOI landing page or an index listing the same DOI (Nov 2026). 'relevance' states only what the source is cited FOR; it does not claim the source supports any assumption of the synthetic model in this repository.",
+  "background": [
+    {
+      "key": "sedlacek2012",
+      "authors": "J. A. Sedlacek, A. Schwettmann, H. Kübler, R. Löw, T. Pfau, J. P. Shaffer",
+      "title": "Microwave electrometry with Rydberg atoms in a vapour cell using bright atomic resonances",
+      "venue": "Nature Physics 8, 819–824",
+      "year": 2012,
+      "doi": "10.1038/nphys2423",
+      "url": "https://doi.org/10.1038/nphys2423",
+      "topic": "Rydberg-atom RF sensing",
+      "relevance": "Demonstrates measurement of microwave electric fields with Rydberg atoms in a room-temperature vapour cell, read out through a resonance prepared within an electromagnetically induced transparency (EIT) window. Cited as context for why the shape and quality of a spectroscopic resonance matter in such sensors."
+    },
+    {
+      "key": "fleischhauer2005",
+      "authors": "M. Fleischhauer, A. Imamoglu, J. P. Marangos",
+      "title": "Electromagnetically induced transparency: Optics in coherent media",
+      "venue": "Reviews of Modern Physics 77, 633–673",
+      "year": 2005,
+      "doi": "10.1103/RevModPhys.77.633",
+      "url": "https://doi.org/10.1103/RevModPhys.77.633",
+      "topic": "Electromagnetically induced transparency",
+      "relevance": "Standard review of the theory of EIT (atomic dynamics and optical response under continuous-wave driving). Cited as the reference for what EIT is. The synthetic model in this repository does NOT implement this theory."
+    },
+    {
+      "key": "fan2015",
+      "authors": "H. Fan, S. Kumar, J. Sedlacek, H. Kübler, S. Karimkashi, J. P. Shaffer",
+      "title": "Atom based RF electric field sensing",
+      "venue": "Journal of Physics B: Atomic, Molecular and Optical Physics 48, 202001",
+      "year": 2015,
+      "doi": "10.1088/0953-4075/48/20/202001",
+      "url": "https://doi.org/10.1088/0953-4075/48/20/202001",
+      "topic": "Factors affecting signal quality",
+      "relevance": "Review of Rydberg-atom RF electrometry with Cs or Rb vapour cells. The RF field is read out as a splitting and/or amplitude change of EIT transmission peaks, and limitations on sensitivity are discussed. Cited to motivate why peak amplitude, width and noise jointly matter. Our objective J is a generic proxy, not the sensitivity measure used in that work."
+    },
+    {
+      "key": "wigley2016",
+      "authors": "P. B. Wigley, P. J. Everitt, A. van den Hengel, J. W. Bastian, M. A. Sooriyabandara, G. D. McDonald, K. S. Hardman, C. D. Quinlivan, P. Manju, C. C. N. Kuhn, I. R. Petersen, A. N. Luiten, J. J. Hope, N. P. Robins, M. R. Hush",
+      "title": "Fast machine-learning online optimization of ultra-cold-atom experiments",
+      "venue": "Scientific Reports 6, 25890",
+      "year": 2016,
+      "doi": "10.1038/srep25890",
+      "url": "https://doi.org/10.1038/srep25890",
+      "topic": "Bayesian / GP optimisation of noisy experiments",
+      "relevance": "Applies Gaussian-process-based online optimisation to a real atomic-physics experiment (Bose-Einstein condensate production) and reports reaching good settings in fewer iterations than a previously used online optimiser. Cited as precedent for GP-driven optimisation of noisy physical experiments."
+    }
+  ],
+  "methods": [
+    {
+      "key": "jones1998",
+      "authors": "D. R. Jones, M. Schonlau, W. J. Welch",
+      "title": "Efficient Global Optimization of Expensive Black-Box Functions",
+      "venue": "Journal of Global Optimization 13(4), 455–492",
+      "year": 1998,
+      "doi": "10.1023/A:1008306431147",
+      "url": "https://doi.org/10.1023/A:1008306431147",
+      "topic": "Expected Improvement",
+      "relevance": "Origin of the EGO algorithm: a response surface (kriging/GP) plus the Expected Improvement criterion, used here in its standard closed form."
+    },
+    {
+      "key": "rasmussen2006",
+      "authors": "C. E. Rasmussen, C. K. I. Williams",
+      "title": "Gaussian Processes for Machine Learning",
+      "venue": "MIT Press",
+      "year": 2006,
+      "doi": "10.7551/mitpress/3206.001.0001",
+      "url": "https://gaussianprocess.org/gpml/",
+      "topic": "Gaussian processes",
+      "relevance": "Reference for GP regression, the Matérn kernel family and hyperparameter fitting by marginal likelihood."
+    },
+    {
+      "key": "bergstra2012",
+      "authors": "J. Bergstra, Y. Bengio",
+      "title": "Random Search for Hyper-Parameter Optimization",
+      "venue": "Journal of Machine Learning Research 13, 281–305",
+      "year": 2012,
+      "doi": null,
+      "url": "https://jmlr.org/papers/v13/bergstra12a.html",
+      "topic": "Random vs grid search",
+      "relevance": "Argues random trials are more efficient than grid trials when few parameters matter. JMLR does not issue DOIs; the URL is the publisher page."
+    },
+    {
+      "key": "mckay1979",
+      "authors": "M. D. McKay, R. J. Beckman, W. J. Conover",
+      "title": "A Comparison of Three Methods for Selecting Values of Input Variables in the Analysis of Output from a Computer Code",
+      "venue": "Technometrics 21(2), 239–245",
+      "year": 1979,
+      "doi": "10.1080/00401706.1979.10489755",
+      "url": "https://doi.org/10.1080/00401706.1979.10489755",
+      "topic": "Latin hypercube sampling",
+      "relevance": "Introduces Latin hypercube sampling, used here as a space-filling non-adaptive baseline."
+    }
+  ]
+}

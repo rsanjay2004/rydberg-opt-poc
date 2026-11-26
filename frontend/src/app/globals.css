@@ -1,0 +1,103 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+/* Restrained laboratory-notebook palette: off-white paper, charcoal ink, navy accent. */
+@theme {
+  --color-paper: #fbfbf8;
+  --color-ink: #222222;
+  --color-muted: #5c5c5c;
+  --color-rule: #d9d9d4;
+  --color-navy: #1f3a68;
+  --color-navy-soft: #e8ecf3;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4rem;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  line-height: 1.6;
+}
+
+/* Prose defaults kept deliberately plain. */
+.prose-lab p {
+  margin: 0.75rem 0;
+}
+.prose-lab h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-top: 1.75rem;
+  margin-bottom: 0.25rem;
+}
+.prose-lab ul {
+  list-style: disc;
+  padding-left: 1.4rem;
+  margin: 0.5rem 0;
+}
+.prose-lab ol {
+  list-style: decimal;
+  padding-left: 1.4rem;
+  margin: 0.5rem 0;
+}
+.prose-lab li {
+  margin: 0.2rem 0;
+}
+.prose-lab a {
+  color: var(--color-navy);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.prose-lab code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: #f0f0ec;
+  padding: 0.05rem 0.25rem;
+}
+
+/* Data tables */
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+table.data th,
+table.data td {
+  border-bottom: 1px solid var(--color-rule);
+  padding: 0.3rem 0.5rem;
+  text-align: right;
+  vertical-align: top;
+}
+table.data th:first-child,
+table.data td:first-child {
+  text-align: left;
+}
+table.data thead th {
+  border-bottom: 1.5px solid var(--color-ink);
+  font-weight: 600;
+}
+
+/* Observable Plot output inherits sans font for axis labels. */
+figure svg {
+  font-family: var(--font-sans);
+  max-width: 100%;
+  height: auto;
+}
+
+input[type="range"] {
+  accent-color: var(--color-navy);
+}
+
+/* Descriptive (text) tables: left-align every column. */
+table.data.text th,
+table.data.text td {
+  text-align: left;
+}

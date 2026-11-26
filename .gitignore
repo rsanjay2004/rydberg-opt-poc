@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/next-env.d.ts
+.DS_Store
+
+# Private notes and template agent files (not part of the public project)
+INTERVIEW_PREPARATION*.md
+private/
+frontend/AGENTS.md
+frontend/CLAUDE.md
+*.tsbuildinfo
+.env*
+!.env.example
