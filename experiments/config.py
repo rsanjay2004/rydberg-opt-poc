@@ -42,7 +42,7 @@ SCENARIOS = {
     "4d_stress": {
         "dim": 4,
         "noise_scale": 1.0,
-        "description": "Stress test: 4 controls (drive, coupling, alignment, averaging).",
+        "description": "A different, more challenging 4-control landscape (drive, coupling, alignment, averaging). Not a controlled test of dimensionality alone: the two extra controls also reshape the landscape.",
         "methods": [
             ("grid_trunc3", "grid", {"levels": 3, "placement": "inclusive"}, "primary"),
             ("grid_centred2", "grid", {"levels": 2, "placement": "centred"}, "reference"),

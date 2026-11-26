@@ -41,6 +41,7 @@ from pathlib import Path
 import numpy as np
 from scipy.optimize import OptimizeWarning, curve_fit
 
+from .provenance import manifest
 from .objective import GAMMA_MAX, GAMMA_MIN, Z_DETECT, _initial_guess, _model, estimate_objective
 from .signal_model import SCAN_X, SignalCharacteristics, controls_to_characteristics, generate_trace, true_objective
 
@@ -226,6 +227,7 @@ def main() -> None:
     rng = np.random.default_rng(SEED)
     res = {
         "seed": SEED,
+        "provenance": {"robustness_source": manifest("robustness")},
         "A_outcomes_over_box": check_outcomes(rng),
         "B_null_distribution": check_null(rng),
         "C_covariance_calibration": check_covariance(rng),

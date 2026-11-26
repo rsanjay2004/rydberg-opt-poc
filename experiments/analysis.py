@@ -23,8 +23,11 @@ Metrics
     - lost: attained at some point but not retained at the end.
 * Runtime: wall time = measurement time (trace + fit inside the evaluator) +
   optimiser overhead (everything else: GP fitting, acquisition search, design
-  generation). Projections replace the synthetic measurement time with a
-  hypothetical per-measurement cost T to show when overhead stops mattering.
+  generation). For BO the overhead also includes one final GP refit used only
+  for the secondary posterior-mean recommendation. Runs execute in parallel
+  worker processes, so timings include some contention. Projections replace the
+  synthetic measurement time with a hypothetical per-measurement cost T to show
+  when overhead stops mattering.
 * Paired comparisons: all methods share the same noise seeds within a trial, so
   final qualities are compared pairwise across trials with the Wilcoxon
   signed-rank test (two-sided). A Holm-Bonferroni correction is applied within
@@ -42,6 +45,7 @@ import numpy as np
 from scipy.stats import wilcoxon
 
 from .landscape import landscape_2d
+from .provenance import file_sha256, manifest
 
 BOOT_N = 10_000
 MEASUREMENT_COST_SCENARIOS_S = [0.1, 1.0, 10.0, 60.0]  # hypothetical seconds per physical measurement
@@ -112,11 +116,15 @@ def paired(a: np.ndarray, b: np.ndarray) -> dict:
     }
 
 
-def summarise(raw: dict) -> dict:
+def summarise(raw: dict, raw_sha256: str | None = None) -> dict:
     meta, runs = raw["meta"], raw["runs"]
     cfg = meta["config"]
     budget = cfg["budget"]
-    out = {"meta": meta, "scenarios": {}}
+    out = {
+        "meta": meta,
+        "analysis_provenance": {"analysis_source": manifest("analysis"), "input_raw_runs_sha256": raw_sha256},
+        "scenarios": {},
+    }
 
     for scen, sc in cfg["scenarios"].items():
         J_star = meta["optima"][scen]["J_star"]
@@ -241,7 +249,7 @@ def main() -> None:
     args = ap.parse_args()
     with open(args.raw) as f:
         raw = json.load(f)
-    summary = summarise(raw)
+    summary = summarise(raw, file_sha256(args.raw))
     with open(args.out, "w") as f:
         json.dump(summary, f)
     print(f"wrote {args.out}")

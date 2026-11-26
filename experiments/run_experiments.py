@@ -13,8 +13,8 @@ Seeding (fully deterministic):
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
+import sys
 import os
 import platform
 import time
@@ -34,6 +34,7 @@ from .landscape import find_true_optimum, landscape_structure, true_J  # noqa: E
 from .methods import run_bayes_opt, run_grid_search, run_lhs, run_random_search, run_sobol  # noqa: E402
 from .methods.grid_search import build_grid  # noqa: E402
 from .objective import estimate_objective  # noqa: E402
+from .provenance import compare, manifest  # noqa: E402
 from .signal_model import controls_to_characteristics, generate_trace  # noqa: E402
 
 RUNNERS = {
@@ -69,16 +70,6 @@ def reevaluate(u: np.ndarray, noise_scale: float, seed: int, n: int) -> np.ndarr
     return np.array([estimate_objective(generate_trace(ch, rng)).value for _ in range(n)])
 
 
-def source_hash() -> str:
-    """SHA-256 over the experiment source files, so results can be tied to code."""
-    h = hashlib.sha256()
-    root = Path(__file__).parent
-    for p in sorted(root.rglob("*.py")):
-        h.update(p.relative_to(root).as_posix().encode())
-        h.update(p.read_bytes())
-    return h.hexdigest()
-
-
 def run_one(job: tuple) -> dict:
     scen, trial, m_idx = job
     sc = config.SCENARIOS[scen]
@@ -102,12 +93,12 @@ def run_one(job: tuple) -> dict:
         "wall_time_s": wall,
         "eval_time_s": ev.eval_time_s,
         "overhead_time_s": max(wall - ev.eval_time_s, 0.0),
-        "controls": ev.controls_array().round(6).tolist(),
-        "observed": obs.round(6).tolist(),
-        "true": ev.true_values().round(6).tolist(),
+        "controls": ev.controls_array().tolist(),
+        "observed": obs.tolist(),
+        "true": ev.true_values().tolist(),
         "status": [r.status for r in ev.history],
         "pick_index": pick,
-        "pick_controls": u_pick.round(6).tolist(),
+        "pick_controls": u_pick.tolist(),
         "pick_observed": float(obs[pick]),
         "pick_true": float(ev.true_values()[pick]),
         "pick_reeval_mean": float(re.mean()),
@@ -129,6 +120,8 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=os.cpu_count() or 1)
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
+    # Provenance is captured BEFORE any computation and re-checked at the end.
+    prov_start = manifest("experiment")
 
     optima = {}
     for scen, sc in config.SCENARIOS.items():
@@ -162,6 +155,12 @@ def main() -> None:
                 print(f"  {i + 1}/{len(jobs)} runs  ({time.perf_counter() - t0:.0f}s)")
     runs.sort(key=lambda r: (r["scenario"], r["method"], r["trial"]))
 
+    prov_end = manifest("experiment")
+    changed = compare(prov_start, prov_end)
+    if changed:
+        print("ERROR: experiment source changed during the run; results not written:", *changed, sep="\n  ")
+        sys.exit(1)
+
     meta = {
         "config": {
             "base_seed": config.BASE_SEED,
@@ -179,11 +178,15 @@ def main() -> None:
             "numpy": np.__version__,
             "scipy": scipy.__version__,
             "scikit_learn": sklearn.__version__,
+            "numpy_bit_generator": "PCG64 (numpy.random.default_rng)",
             "platform": platform.platform(),
         },
         "total_wall_time_s": time.perf_counter() - t0,
         "workers": args.workers,
-        "source_sha256": source_hash(),
+        "provenance": {
+            "experiment_source": prov_start,
+            "captured": "at start of run; verified unchanged at end of run",
+        },
     }
     with open(args.out / "raw_runs.json", "w") as f:
         json.dump({"meta": meta, "runs": runs}, f)
