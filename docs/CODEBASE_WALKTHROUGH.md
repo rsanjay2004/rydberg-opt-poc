@@ -119,7 +119,7 @@ Section 5.9 of the website summarises them.
 
 ## Step 9: the website (`frontend/`)
 
-- `npm ci && npm test` runs the TypeScript–Python parity test (38 cases) plus a noise-generator test.
+- `npm ci && npm test` runs the TypeScript–Python parity test (36 cases) plus a noise-generator test.
 - `npm run dev` serves the site at http://localhost:3000.
 - `src/sections/*.tsx` hold the page content. Every number is read from `src/lib/data.ts`; search the code for
   a literal result number and you should not find one. The prose describing results is written around those
