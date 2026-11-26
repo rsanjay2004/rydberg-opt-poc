@@ -36,7 +36,7 @@ STYLE = {
 SCEN_TITLES = {
     "2d_main": "2D main (baseline noise)",
     "2d_high_noise": "2D high noise (3x sigma)",
-    "4d_stress": "4D stress test",
+    "4d_stress": "4D (different, harder landscape)",
 }
 INK = "#2b2b2b"
 
