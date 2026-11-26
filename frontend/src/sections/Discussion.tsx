@@ -103,7 +103,7 @@ export default function Discussion() {
         level.
       </p>
 
-      <Sub n="6.4" title="4D: a large, consistent advantage for BO, with a confound" />
+      <Sub n="6.4" title="4D (a different, harder landscape): a large, consistent advantage for BO" />
       <p>
         In 4D, BO with 10 initial points reached a median of {f(med(S4, "bo_init10"))}. The Latin hypercube reached{" "}
         {f(med(S4, "lhs"))}, random search {f(med(S4, "random"))} and the truncated grid {f(med(S4, "grid_trunc3"))}.

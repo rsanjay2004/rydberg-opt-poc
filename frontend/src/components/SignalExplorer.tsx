@@ -98,12 +98,6 @@ export default function SignalExplorer({ jStar2d, jStar4d }: { jStar2d: number; 
           ch.amplitude > 0
             ? Plot.ruleY([half], { x1: -ch.width / 2, x2: ch.width / 2, stroke: "#f47230", strokeWidth: 2 })
             : null,
-          Plot.text(
-            [
-              { x: 9.8, y: Math.max(...noisy), t: "dots: noisy trace · line: noise-free · dashed: baseline · orange: FWHM Γ" },
-            ],
-            { x: "x", y: "y", text: "t", textAnchor: "end", fontSize: 10, fill: "#5c5c5c", dy: -4 },
-          ),
         ],
       });
     },
@@ -137,6 +131,9 @@ export default function SignalExplorer({ jStar2d, jStar4d }: { jStar2d: number; 
       </div>
 
       <div ref={ref} />
+      <p className="!mt-1 text-[0.72rem] text-muted">
+        Grey dots: noisy trace · navy line: noise-free signal · dashed: baseline · orange bar: FWHM Γ
+      </p>
 
       <div className="mt-4 grid gap-6 md:grid-cols-2">
         <div className="space-y-3">

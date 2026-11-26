@@ -48,6 +48,16 @@ export default function Page() {
             transparency, its parameters are not calibrated to any instrument, and no result here should be read as a
             statement about real sensor performance.
           </div>
+          <div className="mt-3 border border-rule bg-white px-4 py-3 font-sans text-[0.8rem] leading-relaxed">
+            <b>Main limitations</b> (full list in <a className="text-navy underline" href="#limitations">Section 7</a>)
+            <ul className="mt-1 list-disc pl-5">
+              <li>The mapping from controls to signal and all its constants are invented; one smooth, single-peaked landscape per scenario.</li>
+              <li>The objective J = A/(Γσ) is a generic slope-to-noise proxy, not a validated sensitivity measure.</li>
+              <li>Ideal conditions: the fit model matches the generator exactly, the noise is white and Gaussian, and there is no drift.</li>
+              <li>30 trials per configuration: several differences are statistically inconclusive, not absent.</li>
+              <li>The 4D scenario is a different, harder landscape, not a controlled test of dimensionality.</li>
+            </ul>
+          </div>
         </header>
         <Motivation />
         <ExplorerSection />

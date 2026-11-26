@@ -103,6 +103,8 @@ export function ReferenceList() {
             <span className="text-muted">
               Cited for ({r.topic}): {r.relevance}
             </span>
+            <br />
+            <span className="text-muted">Checked against: {r.verified_against}.</span>
           </span>
         </li>
       ))}

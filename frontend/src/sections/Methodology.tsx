@@ -61,6 +61,15 @@ export default function Methodology() {
         lower bound also score 0. These rules make <TeX>{"\\hat J"}</TeX> drop abruptly to zero in low-signal regions;
         Section 5.9 tests whether they behave as intended.
       </p>
+      <Note title="Three different objective values (used consistently throughout)">
+        <p>
+          <b>J</b>: the noise-free objective, computable only because the model is synthetic. It is used for
+          evaluation and never shown to an optimiser. <b>Ĵ</b> (observed): the value estimated from the single noisy
+          trace an optimiser receives; all selection decisions use only Ĵ. <b>Re-measured</b>: the mean of{" "}
+          {cfg.n_reeval} new, independent Ĵ values at a fixed chosen point, used to quantify how much the observed
+          value was inflated by noise.
+        </p>
+      </Note>
       <Note title="Limitation of the objective">
         <p>
           J is a simplified signal-quality proxy chosen for this study. It is not a validated sensitivity measure for
@@ -132,7 +141,7 @@ export default function Methodology() {
           </tbody>
         </table>
       </TableBlock>
-      <Note title="The 4D scenario changes more than the dimension">
+      <Note title="The 4D scenario is a different, harder landscape, not a controlled test of dimensionality">
         <p>
           Going from 2D to 4D adds two controls with their own trade-offs (a narrow alignment tolerance, and averaging
           that trades noise against width). The near-optimal volume therefore shrinks from{" "}

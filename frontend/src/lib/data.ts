@@ -98,8 +98,9 @@ export interface Results {
     environment: Record<string, string>;
     total_wall_time_s: number;
     workers: number;
-    source_sha256: string;
+    provenance: { experiment_source: { combined_sha256: string; files: Record<string, string> }; captured: string };
   };
+  analysis_provenance: { analysis_source: { combined_sha256: string }; input_raw_runs_sha256: string };
   scenarios: Record<string, ScenarioResult>;
 }
 
@@ -117,6 +118,7 @@ export interface Reference {
   url: string;
   topic: string;
   relevance: string;
+  verified_against: string;
 }
 export const references = referencesJson as unknown as { background: Reference[]; methods: Reference[] };
 
